@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LANTERN LABYRINTH — Chart the Dark</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <div id="hud">
+    <div class="hud-brand">🏮 LANTERN LABYRINTH</div>
+    <div class="hud-stat"><span class="hud-label">LEVEL</span><b id="hud-level">—</b></div>
+    <div class="hud-stat"><span class="hud-label">⏱ TIME</span><b id="hud-time">00:00</b></div>
+    <div class="hud-stat"><span class="hud-label">👣 MOVES</span><b id="hud-moves">0</b></div>
+    <div class="hud-stat"><span class="hud-label">★ SCORE</span><b id="hud-score">0</b></div>
+    <div class="hud-stat"><span class="hud-label">KEYS</span><b id="hud-keys">🗝 0/1</b></div>
+    <div class="hud-stat"><span class="hud-label">GEMS</span><b id="hud-gems">◆ 0</b></div>
+    <div class="hud-stat"><span class="hud-label">CHARTED</span><b id="hud-charted">0%</b></div>
+    <div class="hud-stat"><span class="hud-label">SEED</span><b id="hud-seed">—</b></div>
+    <div class="hud-buttons">
+      <button id="pause-btn" type="button">⏸ Pause</button>
+      <button id="restart-btn" type="button">↻ Restart</button>
+      <button id="mute-btn" type="button">🔊 Sound</button>
+    </div>
+  </div>
+  <div id="message" role="status"></div>
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="title-screen" class="overlay">
+    <div class="panel">
+      <div class="kicker">A MAZE OF FOG, KEYS AND WARDENS</div>
+      <h1>🏮 LANTERN<br>LABYRINTH</h1>
+      <p class="tagline">Your lantern reveals only a few steps. Your chart fills in
+        as you walk. Steal every key, dodge the wardens, and reach the
+        glowing <b class="exit-word">EXIT</b> — three depths down.</p>
+      <div class="controls">
+        <div><b>WASD / ←↑↓→</b> walk &nbsp;·&nbsp; <b>Click a corridor</b> step that way</div>
+        <div><b>P</b> pause &nbsp;·&nbsp; <b>R</b> restart &nbsp;·&nbsp; <b>M</b> mute</div>
+        <div>🗝 keys unlock the exit · ◆ gems +150 · ▲ traps +3s · wardens +5s</div>
+      </div>
+      <button class="big-btn" id="start-btn" type="button">▶ &nbsp;Light the Lantern</button>
+      <div class="fine">Score = keys &amp; gems − time − steps. Wrong turns cost you.
+        The seed in the HUD replays the same labyrinth.</div>
+    </div>
+  </div>
+
+  <div id="pause-screen" class="overlay hidden">
+    <div class="panel small">
+      <h2>⏸ Paused</h2>
+      <p>The fog waits. Press <b>P</b> or click below to keep charting.</p>
+      <button class="big-btn" id="resume-btn" type="button">▶ &nbsp;Resume</button>
+    </div>
+  </div>
+
+  <div id="level-screen" class="overlay hidden">
+    <div class="panel small">
+      <h2 id="level-title">Depth cleared! ⚑</h2>
+      <p id="level-stats" class="stats"></p>
+      <button class="big-btn" id="next-btn" type="button">▼ &nbsp;Descend</button>
+      <div class="fine">Press <b>Enter</b> to go deeper.</div>
+    </div>
+  </div>
+
+  <div id="complete-screen" class="overlay hidden">
+    <div class="panel small">
+      <h2>🏆 Labyrinth Charted!</h2>
+      <p>Three depths, every key stolen, the dark fully mapped.
+        The wardens are still looking for you.</p>
+      <p id="complete-stats" class="stats"></p>
+      <button class="big-btn" id="again-btn" type="button">↻ &nbsp;New Labyrinth</button>
+      <div class="fine">Press <b>R</b> or Enter for a fresh seed.</div>
+    </div>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
