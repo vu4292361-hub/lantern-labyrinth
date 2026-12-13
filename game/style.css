@@ -1,0 +1,63 @@
+/* LANTERN LABYRINTH — page shell: HUD bar, message line, overlays.
+   The maze itself is canvas; this file only dresses the frame. */
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; background: #05081a; color: #eef1ff;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+#wrap {
+  position: relative; width: min(1280px, 100vw); margin: 0 auto;
+}
+#game { display: block; width: 100%; height: auto; background: #0b1026; }
+
+#hud {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  padding: 8px 14px; background: #101736; border-bottom: 2px solid #2e3a75;
+}
+.hud-brand { font-weight: 800; letter-spacing: 0.06em; color: #ffd94d; font-size: 17px; }
+.hud-stat { display: flex; flex-direction: column; line-height: 1.15; }
+.hud-label { font-size: 10px; letter-spacing: 0.14em; color: #9aa7dd; font-weight: 700; }
+.hud-stat b { font-size: 19px; font-variant-numeric: tabular-nums; }
+#hud-time { color: #4de3ff; }
+#hud-score { color: #ffd94d; }
+.hud-buttons { margin-left: auto; display: flex; gap: 8px; }
+.hud-buttons button {
+  background: #232c57; color: #eef1ff; border: 1px solid #4a5aa8;
+  border-radius: 8px; padding: 7px 12px; font-size: 14px; cursor: pointer;
+}
+.hud-buttons button:hover { background: #2e3a75; }
+
+#message {
+  min-height: 30px; padding: 5px 16px; font-size: 16px; font-weight: 600;
+  color: #ffe9a8; background: #0e1433; border-bottom: 1px solid #2e3a75;
+}
+
+.overlay {
+  position: absolute; inset: 0; display: flex; align-items: center;
+  justify-content: center; background: rgba(5, 8, 26, 0.62); z-index: 5;
+}
+.overlay.hidden { display: none; }
+.panel {
+  background: #141b3d; border: 2px solid #4a5aa8; border-radius: 18px;
+  padding: 30px 42px; text-align: center; max-width: 640px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+}
+.panel.small { max-width: 480px; }
+.kicker { letter-spacing: 0.22em; font-size: 12px; color: #9aa7dd; font-weight: 700; }
+h1 { font-size: 54px; margin: 10px 0 6px; color: #ffd94d; line-height: 1.05;
+     text-shadow: 0 3px 0 #8a5a00; }
+h2 { font-size: 34px; margin: 4px 0 10px; color: #ffd94d; }
+.tagline { font-size: 17px; line-height: 1.45; color: #dbe2ff; }
+.exit-word { color: #3dff8e; }
+.controls { font-size: 15px; line-height: 1.7; color: #c6cfff; margin: 14px 0; }
+.big-btn {
+  background: #ffd94d; color: #3a2a00; border: none; border-radius: 12px;
+  font-size: 20px; font-weight: 800; padding: 13px 30px; cursor: pointer;
+  box-shadow: 0 4px 0 #8a5a00;
+}
+.big-btn:hover { background: #ffe27a; }
+.big-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #8a5a00; }
+.fine { margin-top: 14px; font-size: 13px; color: #9aa7dd; line-height: 1.45; }
+.stats { font-size: 17px; line-height: 1.65; font-variant-numeric: tabular-nums; }
